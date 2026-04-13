@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Tour Guide Dashboard</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-primary px-4">
+    <a class="navbar-brand" href="#">Guide Dashboard</a>
+    <a class="btn btn-outline-light btn-sm" th:href="@{/logout}">Logout</a>
+</nav>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="card shadow p-4 mb-4 text-center">
+                <img src="https://ui-avatars.com/api/?name=${guide.name}&background=0D6EFD&color=fff&size=128"
+                     class="rounded-circle mx-auto mb-3" alt="Profile Image"/>
+                <h4 th:text="${guide.name}">Guide Name</h4>
+                <p class="text-muted" th:text="${guide.specialization}">Specialization</p>
+                <hr/>
+                <p class="mb-1 text-start"><strong>Email:</strong> <span th:text="${guide.email}">email@example.com</span></p>
+                <p class="mb-0 text-start"><strong>Phone:</strong> <span th:text="${guide.phone}">1234567890</span></p>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                <h5 class="mb-4">Your Current Assignment</h5>
+
+                <div th:if="${guide.assignedTour != null}" class="alert alert-info">
+                    <h4 th:text="${guide.assignedTour.name}">Tour Name</h4>
+                    <p class="mb-1"><strong>Destination:</strong> <span th:text="${guide.assignedTour.destination}">Destination</span></p>
+                    <p class="mb-1"><strong>Duration:</strong> <span th:text="${guide.assignedTour.durationDays + ' Days'}">Duration</span></p>
+                    <hr/>
+                    <p class="small mb-0" th:text="${guide.assignedTour.description}">Tour description text goes here.</p>
+                </div>
+
+                <div th:if="${guide.assignedTour == null}" class="text-center py-5">
+                    <h1 class="display-1 text-muted"><i class="bi bi-calendar2-x"></i></h1>
+                    <p class="lead text-muted">You have no tour assignments at the moment.</p>
+                    <p class="text-muted small">Check back later or contact the admin for updates.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

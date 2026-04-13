@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Manage Hotels</title>
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"/>
+</head>
+<body class="bg-light">
+<nav class="navbar navbar-dark bg-dark px-4">
+    <a class="navbar-brand" href="#">Admin Panel</a>
+    <div>
+        <a class="btn btn-outline-light btn-sm me-2"
+           th:href="@{/admin/packages}">Packages</a>
+        <a class="btn btn-outline-light btn-sm me-2"
+           th:href="@{/admin/reports}">Reports</a>
+        <a class="btn btn-outline-light btn-sm me-2"
+           th:href="@{/admin/guides}">Tour Guides</a>
+        <a class="btn btn-outline-light btn-sm"
+           th:href="@{/logout}">Logout</a>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div th:if="${message}" class="alert alert-success"
+         th:text="${message}"></div>
+
+    <div class="card shadow p-4 mb-4">
+        <h5 class="mb-3">Add New Hotel</h5>
+        <form th:action="@{/admin/hotels/save}"
+              th:object="${hotel}" method="post">
+            <div class="row g-2">
+                <div class="col-md-6">
+                    <input type="text" th:field="*{name}"
+                           class="form-control" placeholder="Hotel name" required/>
+                </div>
+                <div class="col-md-6">
+                    <input type="text" th:field="*{location}"
+                           class="form-control" placeholder="Location" required/>
+                </div>
+                <div class="col-md-6">
+                    <input type="number" th:field="*{starRating}"
+                           class="form-control" placeholder="Star rating (1-5)"
+                           min="1" max="5" required/>
+                </div>
+                <div class="col-md-6">
+                    <input type="number" th:field="*{availableRooms}"
+                           class="form-control" placeholder="Available rooms" required/>
+                </div>
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary">Add Hotel</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <h5 class="mb-3">All Hotels</h5>
+    <table class="table table-bordered bg-white">
+        <thead class="table-dark">
+        <tr>
+            <th>#</th><th>Name</th><th>Location</th>
+            <th>Stars</th><th>Rooms Available</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${hotels}">
+            <td th:text="${h.id}"></td>
+            <td th:text="${h.name}"></td>
+            <td th:text="${h.location}"></td>
+            <td th:text="${h.starRating}"></td>
+            <td th:text="${h.availableRooms}"></td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
